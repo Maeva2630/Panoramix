@@ -5,7 +5,7 @@
 ** parser.c
 */
 
-#include "parser/parser.h"
+#include "parsing/parser.h"
 
 args_t *parse_args(char **argv)
 {
@@ -16,7 +16,7 @@ args_t *parse_args(char **argv)
     for (int i = 0; i < NB_ARGS; i++) {
         converted_args[i] = strtol(argv[i], NULL, 10);
         if (converted_args[i] <= 0) {
-            fprintf(stderr, "Argument must be an integer > 0\n");
+            display_usage();
             return NULL;
         }
     }

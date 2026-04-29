@@ -10,12 +10,17 @@
 void display_usage()
 {
     FILE *usage = fopen(USAGE_FILE, "r");
+    char *line = NULL;
+    size_t size = 0;
 
     if (usage == NULL) {
         fprintf(stderr, "Failed to open the usage file\n");
         return;
     }
 
-    fprintf(stdout, usage);
+    while (getline(&line, &size, usage) != -1)
+        printf("%s", line);
+
+    free(line);
     fclose(usage);
 }

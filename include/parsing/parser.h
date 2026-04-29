@@ -11,6 +11,8 @@
     #include <string.h>
     #include <stdlib.h>
 
+    #include "robustness/usage.h"
+
     #define NB_ARGS 4
 
 typedef struct args {
