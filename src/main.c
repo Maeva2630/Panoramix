@@ -5,7 +5,21 @@
 ** main.c
 */
 
-int main(void)
+#include "parsing/parser.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(int argc, char **argv)
 {
+    if (argc != 5) {
+        fprintf(stderr, "There must be 5 arguments\n");
+        return 84;
+    }
+    args_t *parser = parse_args(argv + 1);
+    if (parser == NULL) {
+        return 84;
+    }
+    printf("nb_villagers: %d, pot_size: %d, nb_fight: %d, nb_refills %d\n", 
+    parser->nb_villagers, parser->pot_size, parser->nb_fight, parser->nb_refills);
     return 0;
 }
