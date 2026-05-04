@@ -15,7 +15,7 @@
 
     #define NB_ARGS 4
 
-typedef struct args {
+typedef struct args_s {
     unsigned int nb_villagers;
     unsigned int pot_size;
     unsigned int nb_fight;
