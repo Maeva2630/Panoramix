@@ -16,7 +16,6 @@
     #include "parsing/parser.h"
 
 typedef struct context_s {
-    unsigned int id;
     sem_t sem_villagers;
     unsigned int nb_fight;
     unsigned int nb_villagers;

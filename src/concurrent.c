@@ -15,7 +15,6 @@ context_t *init_context(args_t *args)
     if (!args)
         return NULL;
     context = malloc(sizeof(context_t));
-    context->id = 0;
     sem_init(&context->sem_villagers, 0, 0);
     sem_init(&context->druid, 0, 0);
     context->nb_fight = args->nb_fight;
