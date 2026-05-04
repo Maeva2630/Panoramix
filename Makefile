@@ -15,6 +15,8 @@ OBJ	=	$(SRC:.c=.o)
 
 NAME	=	panoramix
 
+CLANG = epiclang
+
 ################################ FLAGS ################################
 
 CFLAGS	=	-W -Wall -Wextra -g3
@@ -28,7 +30,7 @@ CONCURRENT = -lpthread
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME) $(CONCURRENT)
+	$(CLANG) $(OBJ) -o $(NAME) $(CONCURRENT)
 
 clean:
 	$(RM) $(OBJ)
