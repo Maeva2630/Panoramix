@@ -6,12 +6,12 @@
 */
 
 #ifndef USAGE_H
-#define USAGE_H
+    #define USAGE_H
     #include <stdio.h>
     #include <stdlib.h>
 
     #define USAGE_FILE "usage.txt"
 
-void display_usage();
+void display_usage(void);
 
 #endif

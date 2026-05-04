@@ -10,6 +10,9 @@
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdbool.h>
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <unistd.h>
     #include "parsing/parser.h"
 
 typedef struct context_s {
@@ -28,9 +31,12 @@ typedef struct context_s {
 
 typedef struct {
     unsigned int id;
+    unsigned int fights;
     context_t *context;
-} villager_args_t;
+} villager_context_t;
 
 context_t *init_context(args_t *args);
+
+void handle_procedure(args_t *args);
 
 #endif

@@ -7,7 +7,7 @@
 
 #include "robustness/usage.h"
 
-void display_usage()
+void display_usage(void)
 {
     FILE *usage = fopen(USAGE_FILE, "r");
     char *line = NULL;
@@ -17,10 +17,8 @@ void display_usage()
         fprintf(stderr, "Failed to open the usage file\n");
         return;
     }
-
     while (getline(&line, &size, usage) != -1)
         printf("%s", line);
-
     free(line);
     fclose(usage);
 }
