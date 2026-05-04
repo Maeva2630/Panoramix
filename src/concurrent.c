@@ -91,7 +91,6 @@ void *druid_actions(void *current_context)
         printf("Druid: Ah! Yes, yes, I'm awake! Working on it! "
             "Beware I can only make %d more refills after this one.\n",
             context->left_potions);
-        usleep(100000);
         context->left_potions--;
         context->cooking_pot = context->pot_size;
         for (unsigned int i = 0; i < context->nb_villagers; i++)
@@ -116,7 +115,6 @@ void handle_procedure(args_t *parser)
         args->fights = context->nb_fight;
         args->context = context;
         pthread_create(&villagers[i], NULL, villager_actions, (void *)args);
-        usleep(50000);
     }
     for (unsigned int i = 0; i < parser->nb_villagers; i++)
         pthread_join(villagers[i], NULL);
