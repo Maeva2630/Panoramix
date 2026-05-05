@@ -53,7 +53,7 @@ static void *villager_actions(void *current_context)
     unsigned int id = args->id;
     bool has_drank = false;
 
-    printf("Villager %d : Going into battle!\n", id);
+    printf("Villager %d: Going into battle!\n", id);
     while (args->fights > 0) {
         pthread_mutex_lock(&context->wait);
         has_drank = handle_villager_potion(context, id);
