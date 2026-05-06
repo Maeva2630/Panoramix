@@ -41,9 +41,10 @@ static bool handle_villager_potion(context_t *context, unsigned int id)
     }
     printf("Villager %d: Hey Pano wake up! We need more potion.\n", id);
     sem_post(&context->druid);
+    context->cooking_pot--;
     pthread_mutex_unlock(&context->wait);
     sem_wait(&context->sem_villagers);
-    return false;
+    return true;
 }
 
 static void *villager_actions(void *current_context)
