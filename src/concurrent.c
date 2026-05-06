@@ -87,10 +87,10 @@ void *druid_actions(void *current_context)
     printf("Druid: I'm ready... but sleepy...\n");
     sem_wait(&context->druid);
     while (context->left_potions > 0) {
+        context->left_potions--;
         printf("Druid: Ah! Yes, yes, I'm awake! Working on it! "
             "Beware I can only make %d more refills after this one.\n",
             context->left_potions);
-        context->left_potions--;
         context->cooking_pot = context->pot_size;
         for (unsigned int i = 0; i < context->nb_villagers; i++)
             sem_post(&context->sem_villagers);
