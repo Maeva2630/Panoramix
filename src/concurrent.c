@@ -40,9 +40,8 @@ static bool handle_villager_potion(context_t *context, unsigned int id)
         return false;
     }
     printf("Villager %d: Hey Pano wake up! We need more potion.\n", id);
-    sem_post(&context->druid);
-    context->cooking_pot--;
     pthread_mutex_unlock(&context->wait);
+    sem_post(&context->druid);
     sem_wait(&context->sem_villagers);
     return true;
 }
@@ -92,7 +91,7 @@ void *druid_actions(void *current_context)
             "Beware I can only make %d more refills after this one.\n",
             context->left_potions - 1);
         context->left_potions--;
-        context->cooking_pot = context->pot_size;
+        context->cooking_pot = context->pot_size -1;
         for (unsigned int i = 0; i < context->nb_villagers; i++)
             sem_post(&context->sem_villagers);
         sem_wait(&context->druid);
