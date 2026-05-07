@@ -28,6 +28,15 @@ context_t *init_context(args_t *args)
     return context;
 }
 
+void free_context(context_t *context, args_t *parser)
+{
+    pthread_mutex_destroy(&context->wait);
+    sem_destroy(&context->sem_villagers);
+    sem_destroy(&context->druid);
+    free(context);
+    free(parser);
+}
+
 static bool handle_villager_potion(context_t *context, unsigned int id)
 {
     printf("Villager %d: I need a drink... I see %d servings left.\n",
@@ -82,7 +91,7 @@ static void end_druid_job(context_t *context)
     printf("Druid: I'm out of viscum. I'm going back to... zZz\n");
 }
 
-void *druid_actions(void *current_context)
+static void *druid_actions(void *current_context)
 {
     context_t *context = (context_t *) current_context;
 
@@ -122,7 +131,5 @@ void handle_procedure(args_t *parser)
     for (unsigned int i = 0; i < parser->nb_villagers; i++)
         pthread_join(villagers[i], NULL);
     pthread_join(druid, NULL);
-    pthread_mutex_destroy(&context->wait);
-    sem_destroy(&context->sem_villagers);
-    sem_destroy(&context->druid);
+    free_context(context, parser);
 }

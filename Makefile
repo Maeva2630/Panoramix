@@ -15,7 +15,7 @@ OBJ	=	$(SRC:.c=.o)
 
 NAME	=	panoramix
 
-CLANG = epiclang
+CLANG 	= 	epiclang
 
 ################################ FLAGS ################################
 
