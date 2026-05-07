@@ -15,6 +15,7 @@ context_t *init_context(args_t *args)
     if (!args)
         return NULL;
     context = malloc(sizeof(context_t));
+    pthread_mutex_init(&context->wait, NULL);
     sem_init(&context->sem_villagers, 0, 0);
     sem_init(&context->druid, 0, 0);
     context->nb_fight = args->nb_fight;
@@ -40,9 +41,11 @@ static bool handle_villager_potion(context_t *context, unsigned int id)
         return false;
     }
     printf("Villager %d: Hey Pano wake up! We need more potion.\n", id);
-    pthread_mutex_unlock(&context->wait);
     sem_post(&context->druid);
     sem_wait(&context->sem_villagers);
+    context->cooking_pot--;
+    // printf("cooking pot : %d\n", context->cooking_pot);
+    pthread_mutex_unlock(&context->wait);
     return true;
 }
 
@@ -91,9 +94,11 @@ void *druid_actions(void *current_context)
             "Beware I can only make %d more refills after this one.\n",
             context->left_potions - 1);
         context->left_potions--;
-        context->cooking_pot = context->pot_size -1;
+        context->cooking_pot = context->pot_size;
         for (unsigned int i = 0; i < context->nb_villagers; i++)
             sem_post(&context->sem_villagers);
+        if (context->left_potions == 0)
+            break;
         sem_wait(&context->druid);
     }
     end_druid_job(context);
@@ -117,4 +122,8 @@ void handle_procedure(args_t *parser)
     }
     for (unsigned int i = 0; i < parser->nb_villagers; i++)
         pthread_join(villagers[i], NULL);
+    pthread_join(druid, NULL);
+    pthread_mutex_destroy(&context->wait);
+    sem_destroy(&context->sem_villagers);
+    sem_destroy(&context->druid);
 }
