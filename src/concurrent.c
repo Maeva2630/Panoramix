@@ -30,9 +30,9 @@ context_t *init_context(args_t *args)
 
 static bool handle_villager_potion(context_t *context, unsigned int id)
 {
+    printf("Villager %d: I need a drink... I see %d servings left.\n",
+        id, context->cooking_pot);
     if (context->cooking_pot > 0) {
-        printf("Villager %d: I need a drink... I see %d servings left.\n",
-            id, context->cooking_pot);
         context->cooking_pot--;
         return true;
     }
@@ -44,7 +44,6 @@ static bool handle_villager_potion(context_t *context, unsigned int id)
     sem_post(&context->druid);
     sem_wait(&context->sem_villagers);
     context->cooking_pot--;
-    // printf("cooking pot : %d\n", context->cooking_pot);
     pthread_mutex_unlock(&context->wait);
     return true;
 }
