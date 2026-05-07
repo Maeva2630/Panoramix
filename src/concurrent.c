@@ -130,6 +130,7 @@ void handle_procedure(args_t *parser)
     }
     for (unsigned int i = 0; i < parser->nb_villagers; i++)
         pthread_join(villagers[i], NULL);
+    sem_post(&context->druid);
     pthread_join(druid, NULL);
     free_context(context, parser);
 }
